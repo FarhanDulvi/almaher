@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FAFAF7;
+  --foreground: #1B1410;
+  --deep-oud: #1B1410;
+  --desert-gold: #C9A96E;
+  --ivory-sand: #F5F0E8;
+  --warm-white: #FAFAF7;
+  --taupe: #8C7A6B;
+  --emerald: #2D6A4F;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Multi-layered shadow utility */
+.shadow-premium {
+  box-shadow:
+    rgba(14, 63, 126, 0.04) 0px 0px 0px 1px,
+    rgba(42, 51, 69, 0.04) 0px 1px 1px -0.5px,
+    rgba(42, 51, 70, 0.04) 0px 3px 3px -1.5px,
+    rgba(42, 51, 70, 0.04) 0px 6px 6px -3px,
+    rgba(14, 63, 126, 0.04) 0px 12px 12px -6px,
+    rgba(14, 63, 126, 0.04) 0px 24px 24px -12px;
+}
+
+/* Blur-in animation */
+.animate-blur-in {
+  animation: blur-in 0.8s ease-out forwards;
+}
+
+.animate-blur-in-delay-1 {
+  animation: blur-in 0.8s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.animate-blur-in-delay-2 {
+  animation: blur-in 0.8s ease-out 0.4s forwards;
+  opacity: 0;
+}
+
+.animate-blur-in-delay-3 {
+  animation: blur-in 0.8s ease-out 0.6s forwards;
+  opacity: 0;
+}
+
+@keyframes blur-in {
+  0% {
+    filter: blur(12px);
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll animations */
+.scroll-reveal {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 700ms ease-out, transform 700ms ease-out;
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Testimonial scroll */
+@keyframes scroll-down {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes scroll-up {
+  0% { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
+}
+
+.animate-scroll-down {
+  animation: scroll-down 30s linear infinite;
+}
+
+.animate-scroll-up {
+  animation: scroll-up 30s linear infinite;
+}
+
+.animate-scroll-down:hover,
+.animate-scroll-up:hover {
+  animation-duration: 60s;
+}
+
+/* Gradient masks for testimonials */
+.mask-gradient-y {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+/* Pulse line for hero scroll indicator */
+@keyframes pulse-line {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50% { opacity: 0.5; transform: scaleY(0.6); }
+}
+
+.animate-pulse-line {
+  animation: pulse-line 2s ease-in-out infinite;
+}
+
+/* Selection color */
+::selection {
+  background-color: #C9A96E;
+  color: #1B1410;
+}
+
+/* Blur-wait: elements that wait for scroll to trigger blur-in */
+.blur-wait {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(8px);
+}
+
+.blur-wait.blur-visible {
+  animation: blur-in 0.8s ease-out forwards;
+}
+
+.blur-wait.blur-delay-1.blur-visible {
+  animation-delay: 0.2s;
+}
+
+.blur-wait.blur-delay-2.blur-visible {
+  animation-delay: 0.4s;
+}
+
+.blur-wait.blur-delay-3.blur-visible {
+  animation-delay: 0.6s;
+}
+
+/* Staggered scroll reveal for cards */
+.scroll-reveal.stagger-1 { transition-delay: 80ms; }
+.scroll-reveal.stagger-2 { transition-delay: 160ms; }
+.scroll-reveal.stagger-3 { transition-delay: 240ms; }
+.scroll-reveal.stagger-4 { transition-delay: 320ms; }
+.scroll-reveal.stagger-5 { transition-delay: 400ms; }
+.scroll-reveal.stagger-6 { transition-delay: 480ms; }
+.scroll-reveal.stagger-7 { transition-delay: 560ms; }
+.scroll-reveal.stagger-8 { transition-delay: 640ms; }
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

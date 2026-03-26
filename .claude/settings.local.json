@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh repo:*)",
+      "WebSearch",
+      "WebFetch(domain:www.google.com)",
+      "WebFetch(domain:sa.arabplaces.com)",
+      "WebFetch(domain:maps.yango.com)",
+      "WebFetch(domain:www.d2020.net)",
+      "WebFetch(domain:sa.near-place.com)",
+      "WebFetch(domain:www.tiktok.com)",
+      "WebFetch(domain:maps.app.goo.gl)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-turbopack --use-npm)",
+      "Bash(mv PRD.md /tmp/PRD.md)",
+      "Bash(mv /tmp/PRD.md .)",
+      "Bash(npx create-next-app@14 almaher-app --typescript --tailwind --eslint --app --src-dir --import-alias @/* --use-npm)",
+      "Bash(npm install:*)",
+      "Bash(npx next:*)",
+      "Bash(npm run:*)"
+    ]
+  }
+}
